@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Remote Circle — From Profile to Paid Client on Upwork | Theophilus Akuaku</title>
+  <meta name="description" content="Land your first paying clients on Upwork with Theophilus Akuaku and The Remote Circle. 100% Top Rated Upwork freelancer with 500+ students helped through Group Bootcamps, 1:1 Coaching, Profile & Proposal Audits, and Self-Paced Courses." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Live Student Wins Ticker -->
+  <div class="wins-ticker" aria-label="Recent student wins">
+    <div class="ticker-badge">
+      <span class="ticker-label">STUDENT WINS</span>
+    </div>
+    <div class="ticker-viewport">
+      <div class="ticker-track" id="ticker-track">
+        <!-- Populated dynamically from script.js for seamless loop -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" id="brand-logo-link" aria-label="The Remote Circle Home">
+        <img src="./assets/logo.jpg" alt="The Remote Circle Logo" class="brand-logo" width="46" height="46" />
+        <div class="brand-wordmark">
+          <span class="brand-name">The Remote <span class="brand-name-accent">Circle</span></span>
+          <span class="brand-sub">by Theophilus Akuaku</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#programs" class="nav-link">Programs</a>
+        <a href="#method" class="nav-link">The Method</a>
+        <a href="#wins" class="nav-link">Student Wins</a>
+        <a href="#mentor" class="nav-link">About Theophilus</a>
+        <a href="#quiz" class="nav-link">Readiness Quiz</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#quiz" class="btn btn-ghost btn-sm" id="nav-quiz-btn">Free Quiz</a>
+        <button type="button" class="btn btn-primary btn-sm" id="nav-apply-btn" data-open-modal="Group Bootcamp">
+          Join Bootcamp <span aria-hidden="true">&rarr;</span>
+        </button>
+        <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#programs" class="mobile-nav-link">Programs &amp; Coaching</a>
+        <a href="#method" class="mobile-nav-link">The Method</a>
+        <a href="#wins" class="mobile-nav-link">Student Wins</a>
+        <a href="#mentor" class="mobile-nav-link">About Theophilus</a>
+        <a href="#quiz" class="mobile-nav-link">2-Min Readiness Quiz</a>
+        <a href="#faq" class="mobile-nav-link">FAQ</a>
+        <button type="button" class="btn btn-primary btn-block" data-open-modal="Group Bootcamp">
+          Join Next Bootcamp &rarr;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">THE REMOTE CIRCLE &middot; UPWORK TRAINING &amp; CONSULTING</p>
+          <h1 class="hero-title">
+            Go From Profile to <span class="text-emerald">Paid Client</span> on Upwork — In Weeks, Not Months.
+          </h1>
+          <p class="hero-subtitle">
+            Stop applying for jobs and start solving problems. Learn the exact Upwork positioning, problem-first proposal framework, and closing system taught by <strong>Theophilus Akuaku</strong> — a 100% Top Rated freelancer who has guided <strong>500+ students</strong> into global remote work.
+          </p>
+
+          <ul class="hero-checklist">
+            <li>
+              <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span><strong>Zero Upwork reviews?</strong> Built specifically to help beginners win their critical first clients.</span>
+            </li>
+            <li>
+              <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span><strong>Works across niches:</strong> VAs, writers, designers, developers, data analysts, marketers &amp; ops specialists.</span>
+            </li>
+            <li>
+              <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span><strong>Practical &amp; global:</strong> Earn in USD from Ghana, Africa, or anywhere in the world with a repeatable system.</span>
+            </li>
+          </ul>
+
+          <div class="hero-cta-group">
+            <a href="#programs" class="btn btn-primary btn-lg" id="hero-programs-cta">
+              Fix My Upwork Strategy <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="#quiz" class="btn btn-secondary btn-lg" id="hero-quiz-cta">
+              Take the 2-Min Readiness Quiz
+            </a>
+          </div>
+
+          <div class="hero-trust-note">
+            <span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span>Trusted by <strong>500+ aspiring &amp; growing freelancers</strong> across cohorts, audits &amp; 1:1 sessions</span>
+          </div>
+        </div>
+
+        <!-- Hero Right: Featured Outcome + Verified Proof -->
+        <div class="hero-proof-column">
+          <div class="featured-win-card">
+            <div class="featured-win-top">
+              <span class="program-tag tag-gold">FEATURED BOOTCAMP RESULT</span>
+              <span class="verified-chip">First Client in 3 Weeks</span>
+            </div>
+            <blockquote class="featured-quote">
+              &ldquo;Before joining The Remote Circle, I spent four months sending generic proposals and burning Connects with zero replies. Theophilus tore down my profile, showed me how to pitch solutions instead of my CV, and within three weeks I closed my first $850 Upwork contract.&rdquo;
+            </blockquote>
+            <div class="featured-author">
+              <div class="avatar-circle avatar-navy">KA</div>
+              <div>
+                <div class="author-name">Kwame A. <span class="author-loc">&middot; Accra, Ghana</span></div>
+                <div class="author-meta">Operations &amp; Virtual Assistant &middot; <strong>0 replies &rarr; $850 first contract</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid" aria-label="Key credibility metrics">
+            <div class="stat-card">
+              <div class="stat-value">500+</div>
+              <div class="stat-label">Students Helped</div>
+            </div>
+            <div class="stat-card stat-card-accent">
+              <div class="stat-value">100%</div>
+              <div class="stat-label">Top Rated on Upwork</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">$10K+</div>
+              <div class="stat-label">Upwork Earnings</div>
+            </div>
+          </div>
+
+          <div class="speaking-mini-bar">
+            <div class="speaking-mini-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 14a3 3 0 003-3V6a3 3 0 10-6 0v5a3 3 0 003 3z" stroke="currentColor" stroke-width="2"/><path d="M19 11a7 7 0 01-14 0M12 18v4M8 22h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div class="speaking-mini-text">
+              <strong>Featured Speaker:</strong> RemoteHive Academy&rsquo;s <em>Hive Gathering Accra 2026</em> &mdash; &ldquo;From Profile to Paid Client&rdquo;
+            </div>
+            <a href="https://lnkd.in/p/dRQiHkvj" target="_blank" rel="noopener noreferrer" class="speaking-mini-link">Read Post &nearr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pain Points Section (Modeled on Reference #1) -->
+    <section class="section pain-section" id="problems">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <p class="eyebrow">DOES THIS SOUND LIKE YOU?</p>
+          <h2 class="section-title">You Know You&rsquo;re Skilled Enough. So Why Aren&rsquo;t Clients Replying?</h2>
+          <p class="section-desc">
+            You have the skill and the work ethic. What&rsquo;s missing isn&rsquo;t motivation &mdash; it&rsquo;s a practical, client-focused Upwork acquisition system.
+          </p>
+        </div>
+
+        <div class="pain-grid">
+          <article class="pain-card">
+            <span class="pain-num">01</span>
+            <h3>Your Profile Reads Like an Online CV</h3>
+            <p>You listed tools, degrees, and past job titles, but clients scanning search results still can&rsquo;t tell what specific problem you solve for them.</p>
+          </article>
+
+          <article class="pain-card">
+            <span class="pain-num">02</span>
+            <h3>Proposals Disappear Into Silence</h3>
+            <p>You spend Connects every week explaining how hardworking and passionate you are &mdash; yet your proposals barely get viewed, let alone answered.</p>
+          </article>
+
+          <article class="pain-card">
+            <span class="pain-num">03</span>
+            <h3>Trapped in the &ldquo;Zero Reviews&rdquo; Loop</h3>
+            <p>Clients want proof before hiring, and you need a hire to get proof. Without a clear first-client strategy, breaking that wall feels impossible.</p>
+          </article>
+
+          <article class="pain-card">
+            <span class="pain-num">04</span>
+            <h3>Stuck Competing on Cheap Rates</h3>
+            <p>You underprice your work just to get noticed, attracting demanding low-budget buyers while serious global clients hire other freelancers at 3x your rate.</p>
+          </article>
+
+          <article class="pain-card">
+            <span class="pain-num">05</span>
+            <h3>One-Off Gigs With No Predictable Pipeline</h3>
+            <p>Even when a contract lands, it ends and you&rsquo;re back at square one &mdash; no repeat business, no retainers, and constant stress over next month&rsquo;s income.</p>
+          </article>
+
+          <article class="pain-card">
+            <span class="pain-num">06</span>
+            <h3>Overwhelmed by Conflicting Free Advice</h3>
+            <p>You&rsquo;ve watched dozens of tutorials and read endless forum threads, yet nobody sat down with your actual profile and showed you what to fix today.</p>
+          </article>
+        </div>
+
+        <div class="pain-callout">
+          <div class="pain-callout-text">
+            <h3>None of this means you aren&rsquo;t cut out for Upwork.</h3>
+            <p>It simply means you need clarity, positioning, and a proven roadmap from someone who actually plays and wins the Upwork game at a 100% Top Rated level.</p>
+          </div>
+          <a href="#programs" class="btn btn-gold btn-lg">Show Me the System &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Remote Circle Method (Grounded in Theophilus's LinkedIn Philosophy) -->
+    <section class="section method-section" id="method">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">THE REMOTE CIRCLE FRAMEWORK</p>
+          <h2 class="section-title">From Profile to Paid Client: The Two Shifts That Change Everything</h2>
+          <p class="section-desc">
+            Built directly on the core principles Theophilus Akuaku teaches inside The Remote Circle and on stage at Hive Gathering Accra 2026.
+          </p>
+        </div>
+
+        <div class="shifts-grid">
+          <div class="shift-card shift-navy">
+            <div class="shift-tag">CORE SHIFT 01</div>
+            <h3>Your Upwork Profile Is More Than an Online CV.</h3>
+            <p>
+              Having an Upwork account is not enough. Your profile must immediately communicate <strong>who you help</strong>, <strong>what problems you solve</strong>, and <strong>how you deliver measurable value</strong>. Instead of simply listing skills, we position your services around specific client needs and outcomes so buyers have an obvious reason to choose you.
+            </p>
+          </div>
+
+          <div class="shift-card shift-emerald">
+            <div class="shift-tag">CORE SHIFT 02</div>
+            <h3>Stop Applying for Jobs. Start Solving Problems.</h3>
+            <p>
+              A winning proposal isn&rsquo;t about telling clients how hardworking, passionate, or desperate you are. It&rsquo;s about proving you understand their exact challenge, presenting a practical next-step approach, and sharing relevant proof you can deliver. <strong>Clients aren&rsquo;t hiring someone who needs work &mdash; they&rsquo;re hiring someone who gets the work done.</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="roadmap-grid">
+          <div class="roadmap-step">
+            <div class="step-index">STEP 01</div>
+            <h4>Build a Service, Not Just a Profile</h4>
+            <p>Package your skills into a clear, outcome-driven offer with a keyword-smart headline, client-first opening hook, and focused portfolio proof.</p>
+          </div>
+          <div class="roadmap-step">
+            <div class="step-index">STEP 02</div>
+            <h4>Filter for High-Intent Buyers</h4>
+            <p>Stop burning Connects on dead or low-quality postings. Learn how to read client hire rates, spend history, and brief signals in 60 seconds.</p>
+          </div>
+          <div class="roadmap-step">
+            <div class="step-index">STEP 03</div>
+            <h4>Write Problem-First Proposals</h4>
+            <p>Replace generic copy-paste cover letters with concise, diagnostic proposals that earn opens, spark conversations, and book discovery calls.</p>
+          </div>
+          <div class="roadmap-step">
+            <div class="step-index">STEP 04</div>
+            <h4>Close, Deliver &amp; Reach Top Rated</h4>
+            <p>Run confident client interviews, price sustainably, deliver 5-star outcomes, and turn your first Upwork client into long-term retainers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Wins Wall (Filterable by Program like Reference #1) -->
+    <section class="section wins-section" id="wins">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <p class="eyebrow">500+ STUDENTS HELPED &amp; COUNTING</p>
+          <h2 class="section-title">Results That Speak for Themselves</h2>
+          <p class="section-desc">
+            Filter student transformations by program to see how beginners and stuck freelancers turned quiet Upwork accounts into active client pipelines.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter student wins by program">
+          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All Wins</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="bootcamp">Group Bootcamp</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="coaching">1:1 Coaching</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="audit">Profile Audit</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="course">Self-Paced Course</button>
+        </div>
+
+        <div class="wins-grid" id="wins-grid">
+          <!-- Rendered dynamically by script.js -->
+        </div>
+
+        <div class="wins-cta-strip">
+          <div>
+            <strong>Ready to be our next first-client story?</strong>
+            <span>Join the upcoming Remote Circle cohort or book a personalized profile audit today.</span>
+          </div>
+          <button type="button" class="btn btn-primary" data-open-modal="Group Bootcamp">
+            Apply for Next Batch &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Programs & Services Section -->
+    <section class="section programs-section" id="programs">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <p class="eyebrow">4 WAYS TO WORK WITH THE REMOTE CIRCLE</p>
+          <h2 class="section-title">Find Your Starting Point. Land Your Next Client.</h2>
+          <p class="section-desc">
+            Whether you want a self-paced roadmap, a rapid profile teardown, live group accountability, or private 1:1 mentorship &mdash; pick the format that fits where you are right now.
+          </p>
+        </div>
+
+        <div class="programs-grid">
+          <!-- 1. Self-Paced Course -->
+          <article class="program-card">
+            <div class="program-card-head">
+              <span class="program-format">SELF-PACED &middot; LIFETIME ACCESS</span>
+              <h3>Upwork Starter Course</h3>
+              <p class="program-tagline">Master profile positioning and winning proposals at your own pace.</p>
+            </div>
+            <ul class="program-features">
+              <li>Complete &ldquo;From Profile to Paid Client&rdquo; video curriculum</li>
+              <li>Step-by-step Upwork profile optimization checklist</li>
+              <li>Problem-first proposal frameworks &amp; real breakdowns</li>
+              <li>Job-filtering &amp; Connects-saving playbook</li>
+              <li>Portfolio creation guide for zero-review beginners</li>
+            </ul>
+            <div class="program-card-foot">
+              <div class="program-best-for"><strong>Best for:</strong> Self-starters who want a clear, affordable blueprint right away.</div>
+              <button type="button" class="btn btn-outline-navy btn-block" id="btn-course" data-open-modal="Self-Paced Course">
+                Enroll in Course &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- 2. Profile / Proposal Audit -->
+          <article class="program-card">
+            <div class="program-card-head">
+              <span class="program-format">FAST TURNAROUND &middot; 1-ON-1 REVIEW</span>
+              <h3>Profile &amp; Proposal Audit</h3>
+              <p class="program-tagline">Stop guessing why clients scroll past you. Get an expert teardown.</p>
+            </div>
+            <ul class="program-features">
+              <li>Line-by-line review of your Upwork title, bio &amp; portfolio</li>
+              <li>Teardown of 3 recent proposals you&rsquo;ve sent</li>
+              <li>Custom positioning &amp; opening-hook rewrite suggestions</li>
+              <li>Recorded video walkthrough + written action sheet</li>
+              <li>Pricing &amp; niche alignment recommendations</li>
+            </ul>
+            <div class="program-card-foot">
+              <div class="program-best-for"><strong>Best for:</strong> Freelancers with an active profile getting zero views or replies.</div>
+              <button type="button" class="btn btn-outline-navy btn-block" id="btn-audit" data-open-modal="Profile & Proposal Audit">
+                Book My Audit &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- 3. Group Bootcamp (Flagship / Most Popular) -->
+          <article class="program-card program-card-featured">
+            <div class="popular-ribbon">MOST POPULAR &middot; NEXT BATCH OPEN</div>
+            <div class="program-card-head">
+              <span class="program-format">LIVE COHORT &middot; GROUP ACCOUNTABILITY</span>
+              <h3>The Remote Circle Bootcamp</h3>
+              <p class="program-tagline">Structured live training that takes beginners from zero to paid clients together.</p>
+            </div>
+            <ul class="program-features">
+              <li>Live interactive training sessions led by Theophilus Akuaku</li>
+              <li>Live hot-seat profile &amp; proposal teardowns every week</li>
+              <li>Daily accountability inside The Remote Circle peer group</li>
+              <li>Interview roleplay, pricing confidence &amp; closing scripts</li>
+              <li>All templates, session recordings &amp; alumni community access</li>
+            </ul>
+            <div class="program-card-foot">
+              <div class="program-best-for"><strong>Best for:</strong> Beginners who thrive on structure, deadlines, and community momentum.</div>
+              <button type="button" class="btn btn-gold btn-block" id="btn-bootcamp" data-open-modal="Group Bootcamp">
+                Reserve My Bootcamp Seat &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- 4. 1:1 Coaching -->
+          <article class="program-card">
+            <div class="program-card-head">
+              <span class="program-format">PRIVATE MENTORSHIP &middot; HIGH-TOUCH</span>
+              <h3>Private 1:1 Coaching</h3>
+              <p class="program-tagline">Direct, customized guidance built 100% around your skills and goals.</p>
+            </div>
+            <ul class="program-features">
+              <li>Private weekly 1:1 strategy &amp; execution calls with Theophilus</li>
+              <li>Done-with-you service packaging &amp; Upwork profile overhaul</li>
+              <li>Real-time proposal feedback before you hit submit</li>
+              <li>Mock client interviews &amp; rate-negotiation coaching</li>
+              <li>Direct priority check-ins between sessions</li>
+            </ul>
+            <div class="program-card-foot">
+              <div class="program-best-for"><strong>Best for:</strong> Professionals who want the fastest, most personalized path to clients.</div>
+              <button type="button" class="btn btn-primary btn-block" id="btn-coaching" data-open-modal="1:1 Coaching">
+                Apply for 1:1 Coaching &rarr;
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="programs-helper">
+          <span>Not sure which option fits your stage?</span>
+          <a href="#quiz" class="inline-link">Take the 2-minute readiness quiz &rarr;</a>
+          <span>or</span>
+          <a href="https://wa.me/233507143565?text=Hi%20Theophilus!%20I'd%20like%20to%20inquire%20about%20The%20Remote%20Circle%20Upwork%20programs." target="_blank" rel="noopener noreferrer" class="inline-link">Message us on WhatsApp (+233 50 714 3565) &nearr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet Your Mentor: Theophilus Akuaku -->
+    <section class="section mentor-section" id="mentor">
+      <div class="container mentor-grid">
+        <div class="mentor-media">
+          <div class="mentor-photo-frame">
+            <img src="./assets/workshop.jpg" alt="The Remote Circle coaching workshop and freelance strategy session in Accra" class="mentor-image" />
+            <div class="mentor-overlay-card">
+              <img src="./assets/logo.jpg" alt="The Remote Circle" class="mini-seal" width="44" height="44" />
+              <div>
+                <div class="overlay-title">Theophilus Akuaku</div>
+                <div class="overlay-sub">100% Top Rated Upwork Freelancer &middot; Founder</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mentor-content">
+          <p class="eyebrow eyebrow-gold">MEET YOUR MENTOR</p>
+          <h2 class="mentor-title">Built by a Freelancer Who Knows the Upwork Journey Firsthand.</h2>
+          <p class="mentor-lead">
+            I&rsquo;m <strong>Theophilus Akuaku</strong>, founder of <strong>The Remote Circle</strong>, Upwork trainer, consultant, and a <strong>100% Top Rated freelancer</strong> with over <strong>$10,000+ earned on Upwork</strong>.
+          </p>
+          <p class="mentor-body">
+            Like most beginners, I learned early on that simply opening an Upwork account and sending generic applications gets you nowhere. Clients don&rsquo;t reward desperation &mdash; they reward clarity, proof, and problem-solving.
+          </p>
+          <p class="mentor-body">
+            Through <strong>The Remote Circle</strong>, I&rsquo;ve helped <strong>500+ students</strong> replace guesswork with a repeatable system built on four non-negotiable pillars: <strong>clarity, consistency, patience, and intentional effort</strong>.
+          </p>
+
+          <blockquote class="mentor-quote">
+            &ldquo;Don&rsquo;t just create a profile. Build a service, demonstrate your value, and learn how to communicate it. From Profile to Paid Client &mdash; that&rsquo;s the journey.&rdquo;
+          </blockquote>
+
+          <div class="mentor-metrics">
+            <div class="mentor-metric">
+              <span class="mm-val">500+</span>
+              <span class="mm-label">Students Mentored</span>
+            </div>
+            <div class="mentor-metric">
+              <span class="mm-val">100%</span>
+              <span class="mm-label">Top Rated JSS</span>
+            </div>
+            <div class="mentor-metric">
+              <span class="mm-val">$10K+</span>
+              <span class="mm-label">Upwork Earnings</span>
+            </div>
+          </div>
+
+          <div class="mentor-actions">
+            <button type="button" class="btn btn-gold" data-open-modal="1:1 Coaching">
+              Work With Theophilus &rarr;
+            </button>
+            <a href="https://lnkd.in/p/dRQiHkvj" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+              Connect on LinkedIn &nearr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 2-Minute Upwork Readiness Quiz (Inspired by Reference #1) -->
+    <section class="section quiz-section" id="quiz">
+      <div class="container">
+        <div class="quiz-shell">
+          <div class="quiz-intro">
+            <p class="eyebrow">FREE &middot; 2 MINUTES &middot; HONEST DIAGNOSIS</p>
+            <h2 class="section-title">Where Does Your Upwork Strategy Actually Stand?</h2>
+            <p class="section-desc">
+              Answer 4 quick questions to get your Upwork Readiness Score, pinpoint your #1 bottleneck, and inquire directly on WhatsApp (+233 50 714 3565) with your personalized result.
+            </p>
+          </div>
+
+          <div class="quiz-card" id="quiz-card">
+            <div class="quiz-progress-row">
+              <span class="quiz-step-label" id="quiz-step-label">Question 1 of 4</span>
+              <div class="quiz-progress-track">
+                <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 25%"></div>
+              </div>
+            </div>
+
+            <div id="quiz-body">
+              <!-- Quiz steps & result rendered by script.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Speaking & Community Highlight + FAQ -->
+    <section class="section faq-section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-sidebar">
+          <p class="eyebrow">SPEAKING &amp; COMMUNITY</p>
+          <h2 class="section-title">Featured in the Remote Work Ecosystem</h2>
+          <article class="spotlight-event-card">
+            <span class="event-tag">KEYNOTE SPEAKER &middot; ACCRA 2026</span>
+            <h3>RemoteHive Academy &mdash; Hive Gathering Accra</h3>
+            <p>
+              Theophilus shared his signature session, <em>&ldquo;From Profile to Paid Client: A Practical Upwork Strategy for Beginners&rdquo;</em>, equipping aspiring freelancers with actionable profile positioning and problem-first pitching frameworks.
+            </p>
+            <a href="https://lnkd.in/p/dRQiHkvj" target="_blank" rel="noopener noreferrer" class="inline-link">
+              View LinkedIn Recap &nearr;
+            </a>
+          </article>
+
+          <div class="faq-contact-box">
+            <h4>Have a question or inquiry?</h4>
+            <p>Message us directly on WhatsApp at <strong>+233 50 714 3565</strong> and we&rsquo;ll point you to the right Remote Circle program.</p>
+            <a href="https://wa.me/233507143565?text=Hi%20Theophilus!%20I%20have%20an%20inquiry%20about%20The%20Remote%20Circle%20Upwork%20training." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="faq-whatsapp-btn">
+              Inquire on WhatsApp &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div class="faq-list-wrap">
+          <p class="eyebrow">FREQUENTLY ASKED QUESTIONS</p>
+          <h3 class="faq-heading">Everything Beginners Ask Before Joining</h3>
+
+          <div class="faq-list" id="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span>Do I need prior Upwork reviews or freelance experience to join?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel open">
+                <p>No. Most of our 500+ students started with zero Upwork reviews and zero freelance clients. We show you how to package your existing professional or learnable skills into a clear service, build compelling starter portfolio pieces, and win that critical first 5-star review.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Does The Remote Circle system work from Ghana, Africa, or anywhere globally?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel">
+                <p>Yes. Theophilus built his 100% Top Rated track record and $10,000+ Upwork earnings working globally from Ghana. Clients care about clear communication, problem-solving, and reliability &mdash; and our framework trains you to win international USD contracts regardless of where you live.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Should I start with the Profile Audit, Self-Paced Course, Group Bootcamp, or 1:1 Coaching?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel">
+                <p>If you already have an Upwork profile and want fast expert fixes, pick the <strong>Profile &amp; Proposal Audit</strong>. If you want an affordable step-by-step roadmap to study independently, choose the <strong>Self-Paced Course</strong>. For live guidance and peer accountability, join the <strong>Group Bootcamp</strong>. For private, customized execution, apply for <strong>1:1 Coaching</strong>.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>How quickly can I land my first paying client on Upwork?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel">
+                <p>Results depend on your skill readiness and consistency in applying the framework. Many committed students start seeing profile views and interview invites within 2&ndash;4 weeks of overhauling their positioning and switching to problem-first proposals.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>What skills or niches work best with your training?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel">
+                <p>The positioning and proposal principles work across all service niches on Upwork &mdash; including virtual assistance, operations, writing &amp; copywriting, graphic/UI design, software &amp; web development, digital marketing, bookkeeping, and data analysis.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Conversion CTA -->
+    <section class="final-cta-section">
+      <div class="container final-cta-inner">
+        <p class="eyebrow eyebrow-gold">STOP GUESSING. START CLOSING.</p>
+        <h2>Your First Upwork Client Is Closer Than You Think.</h2>
+        <p>Join 500+ freelancers who stopped treating Upwork like a lottery and started running a clear, repeatable client-acquisition system.</p>
+        <div class="final-cta-buttons">
+          <button type="button" class="btn btn-gold btn-lg" data-open-modal="Group Bootcamp">
+            Join The Remote Circle Bootcamp &rarr;
+          </button>
+          <a href="https://wa.me/233507143565?text=Hi%20Theophilus!%20I'd%20like%20to%20inquire%20about%20The%20Remote%20Circle%20Upwork%20coaching%20and%20training." target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-lg">
+            Inquire on WhatsApp (+233 50 714 3565)
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <img src="./assets/logo.jpg" alt="The Remote Circle" class="footer-logo" width="48" height="48" />
+          <div>
+            <div class="footer-brand-name">The Remote Circle</div>
+            <div class="footer-brand-tag">From Profile to Paid Client</div>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Practical Upwork training, audits, bootcamps, and 1:1 mentorship founded by 100% Top Rated freelancer Theophilus Akuaku.
+        </p>
+        <form class="newsletter-form" id="newsletter-form">
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input type="email" id="newsletter-email" placeholder="Get weekly Upwork tips (email)" required />
+          <button type="submit" class="btn btn-primary btn-sm">Subscribe</button>
+        </form>
+        <p class="newsletter-feedback" id="newsletter-feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="#programs" data-open-modal="Group Bootcamp">Group Bootcamp</a></li>
+          <li><a href="#programs" data-open-modal="1:1 Coaching">Private 1:1 Coaching</a></li>
+          <li><a href="#programs" data-open-modal="Profile & Proposal Audit">Profile &amp; Proposal Audit</a></li>
+          <li><a href="#programs" data-open-modal="Self-Paced Course">Upwork Starter Course</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#method">The Remote Circle Method</a></li>
+          <li><a href="#wins">Student Wins</a></li>
+          <li><a href="#mentor">About Theophilus Akuaku</a></li>
+          <li><a href="#quiz">2-Min Readiness Quiz</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect &amp; Inquiries</h4>
+        <ul>
+          <li><a href="https://wa.me/233507143565?text=Hi%20Theophilus!%20I%20have%20an%20inquiry%20about%20The%20Remote%20Circle." target="_blank" rel="noopener noreferrer">WhatsApp: +233 50 714 3565 &nearr;</a></li>
+          <li><a href="https://lnkd.in/p/dRQiHkvj" target="_blank" rel="noopener noreferrer">Theophilus on LinkedIn &nearr;</a></li>
+          <li><span class="footer-loc">Accra, Ghana &middot; Worldwide Remote</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 The Remote Circle. Founded by Theophilus Akuaku. All rights reserved.</span>
+      <span class="footer-disclaimer">Not affiliated with or endorsed by Upwork Global Inc.</span>
+    </div>
+  </footer>
+
+  <!-- Enrollment / Booking Modal -->
+  <div class="modal-backdrop" id="apply-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      <div id="modal-form-view">
+        <p class="eyebrow">THE REMOTE CIRCLE APPLICATION</p>
+        <h3 id="modal-title">Apply for Group Bootcamp</h3>
+        <p class="modal-subtitle">Share your details below to send your inquiry straight to Theophilus on WhatsApp (+233 50 714 3565).</p>
+
+        <form id="enrollment-form" class="modal-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="applicant-name">Full Name</label>
+              <input type="text" id="applicant-name" required placeholder="e.g. Ama Mensah" />
+            </div>
+            <div class="form-group">
+              <label for="applicant-email">Email Address</label>
+              <input type="email" id="applicant-email" required placeholder="you@example.com" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="applicant-program">Selected Service</label>
+              <select id="applicant-program" required>
+                <option value="Group Bootcamp">The Remote Circle Group Bootcamp</option>
+                <option value="1:1 Coaching">Private 1:1 Upwork Coaching</option>
+                <option value="Profile & Proposal Audit">Profile &amp; Proposal Audit</option>
+                <option value="Self-Paced Course">Upwork Starter Course (Self-Paced)</option>
+                <option value="General Inquiry">General Inquiry / Not Sure Yet</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="applicant-niche">Your Skill / Niche</label>
+              <input type="text" id="applicant-niche" required placeholder="e.g. Virtual Assistant, UI Designer, Writer" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="applicant-goal">What&rsquo;s your biggest Upwork challenge right now?</label>
+            <textarea id="applicant-goal" rows="3" required placeholder="e.g. I created my profile 2 months ago and sent 15 proposals with no responses..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg">
+            Continue to WhatsApp Inquiry &rarr;
+          </button>
+        </form>
+      </div>
+
+      <div id="modal-success-view" hidden class="modal-success">
+        <div class="success-icon-circle" aria-hidden="true">&#10003;</div>
+        <h3>Ready to Chat on WhatsApp!</h3>
+        <p id="modal-success-message"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+          <a href="https://wa.me/233507143565" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="modal-whatsapp-link">
+            Open WhatsApp (+233 50 714 3565) &rarr;
+          </a>
+          <button type="button" class="btn btn-secondary" id="modal-done-btn">Back to Website</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student Story Detail Modal -->
+  <div class="modal-backdrop" id="story-modal" hidden role="dialog" aria-modal="true" aria-labelledby="story-modal-title">
+    <div class="modal-dialog modal-dialog-sm">
+      <button type="button" class="modal-close" id="story-modal-close" aria-label="Close story modal">&times;</button>
+      <div id="story-modal-content"></div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
