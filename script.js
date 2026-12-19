@@ -40,7 +40,7 @@ const PROOF_RECEIPTS = [
     id: "mentor-profile",
     src: "./assets/proof/theophilus-top-rated-profile.jpg",
     category: "mentor",
-    badge: "100% TOP RATED",
+    badge: "100% JSS · TOP RATED",
     badgeType: "navy",
     title: "Theophilus A. — Verified 100% Job Success",
     caption: "Verified Upwork profile from Ghana with 100% Job Success Score and Top Rated status.",
