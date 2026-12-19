@@ -2,15 +2,200 @@
    The Remote Circle — Interactive Functionality
    ========================================================= */
 
+const WHATSAPP_ICON_SVG = `<svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.89 11.89 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.85 9.85 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.91-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>`;
+
 const TICKER_WINS = [
+  { name: "Alfredina", win: "Hired on Upwork by 9tomarketing Ltd as Social Media Manager" },
+  { name: "Keziah Wanjiku", win: "5 organic proposals → 3 viewed → 3 interviews → 1 hire in 7 days" },
+  { name: "Abigail", win: "Started Upwork contract for Operations & Personal Assisting" },
+  { name: "Abel", win: "Hired immediately by ConsultBae India Pvt Ltd on Upwork" },
+  { name: "Lydia A.", win: "Earned Upwork's verified Rising Talent badge from Ghana" },
   { name: "Kwame A.", win: "First $850 Upwork contract in Week 3 after 4 months of silence" },
-  { name: "Abena M.", win: "3 interview invites in 7 days after Profile & Proposal Audit" },
   { name: "Samuel K.", win: "Landed $1,200/mo ongoing VA retainer from a UK client" },
-  { name: "Chidinma O.", win: "Went from 0% reply rate to 2 paying design clients in 4 weeks" },
-  { name: "Daniel T.", win: "Earned Rising Talent badge within 30 days of Bootcamp" },
-  { name: "Grace B.", win: "Closed first $600 copywriting project using the Problem-First framework" },
-  { name: "Emmanuel D.", win: "Raised hourly rate from $10/hr to $28/hr via 1:1 Coaching" },
-  { name: "Yaa S.", win: "Signed her first international client from Accra without prior reviews" }
+  { name: "Emmanuel D.", win: "Raised hourly rate from $10/hr to $28/hr via 1:1 Coaching" }
+];
+
+const PROOF_RECEIPTS = [
+  {
+    id: "student-alfredina-hired",
+    src: "./assets/proof/student-alfredina-hired.jpg",
+    category: "hires",
+    badge: "HIRED ON UPWORK",
+    badgeType: "green",
+    title: "Alfredina — Hired as Social Media Manager",
+    caption: "Hired by 9tomarketing Ltd for a Part-Time Social Media Manager position starting immediately.",
+    position: "50% 42%"
+  },
+  {
+    id: "student-keziah-stats",
+    src: "./assets/proof/student-keziah-stats.jpg",
+    category: "hires",
+    badge: "5 → 3 → 1 FUNNEL",
+    badgeType: "gold",
+    title: "Keziah Wanjiku — 60% Interview Rate (100% Organic)",
+    caption: "Last 7 days on Upwork: 5 organic proposals sent, 3 viewed, 3 interviews booked, and 1 hire — zero boosted Connects.",
+    position: "50% 50%"
+  },
+  {
+    id: "mentor-profile",
+    src: "./assets/proof/theophilus-top-rated-profile.jpg",
+    category: "mentor",
+    badge: "100% TOP RATED",
+    badgeType: "navy",
+    title: "Theophilus A. — Verified 100% Job Success",
+    caption: "Verified Upwork profile from Ghana with 100% Job Success Score and Top Rated status.",
+    position: "50% 48%"
+  },
+  {
+    id: "student-abigail-contract",
+    src: "./assets/proof/student-abigail-contract.jpg",
+    category: "hires",
+    badge: "ACTIVE CONTRACT",
+    badgeType: "green",
+    title: "Abigail — Operations & Personal Assisting Contract",
+    caption: "Official Upwork confirmation: contract started for Operations/Admin for Home Services & Personal Assisting.",
+    position: "50% 24%"
+  },
+  {
+    id: "student-abel-hired",
+    src: "./assets/proof/student-abel-hired.jpg",
+    category: "hires",
+    badge: "HIRED ON UPWORK",
+    badgeType: "green",
+    title: "Abel — Hired by ConsultBae India Pvt Ltd",
+    caption: "Hired immediately on Upwork by an international client for a Ghana-based collection project.",
+    position: "50% 34%"
+  },
+  {
+    id: "student-lydia-rising-talent",
+    src: "./assets/proof/student-lydia-rising-talent.jpg",
+    category: "traction",
+    badge: "RISING TALENT",
+    badgeType: "gold",
+    title: "Lydia A. — Earned Upwork Rising Talent Badge",
+    caption: "Verified student profile in Ghana awarded Upwork's Rising Talent badge after applying The Remote Circle positioning.",
+    position: "50% 50%"
+  },
+  {
+    id: "student-keziah-offer",
+    src: "./assets/proof/student-keziah-offer.jpg",
+    category: "hires",
+    badge: "JOB OFFER",
+    badgeType: "green",
+    title: "Keziah — Direct Upwork Job Offer Received",
+    caption: "\"You got a job offer, Keziah!\" — School Outreach offer landed straight in her inbox.",
+    position: "50% 34%"
+  },
+  {
+    id: "mentor-contract-dec",
+    src: "./assets/proof/theophilus-contract-dec.jpg",
+    category: "mentor",
+    badge: "MENTOR CONTRACT",
+    badgeType: "navy",
+    title: "Theophilus — New Contract Started (Dec 2026)",
+    caption: "Proof that the system works right now: fresh Upwork contract started Dec 14, 2026.",
+    position: "50% 42%"
+  },
+  {
+    id: "student-abigail-interview",
+    src: "./assets/proof/student-abigail-interview.jpg",
+    category: "hires",
+    badge: "CLIENT INTERVIEW",
+    badgeType: "green",
+    title: "Abigail Koran Boateng — Live Client Interview Thread",
+    caption: "Upwork message thread scheduling the client call that converted into her Operations/Admin contract.",
+    position: "50% 50%"
+  },
+  {
+    id: "student-alfredina-offer",
+    src: "./assets/proof/student-alfredina-offer.jpg",
+    category: "hires",
+    badge: "JOB OFFER",
+    badgeType: "green",
+    title: "Alfredina — Official Upwork Offer Email",
+    caption: "Offer received from Burak A. for Part-Time Social Media Manager before accepting and starting.",
+    position: "50% 24%"
+  },
+  {
+    id: "mentor-invite",
+    src: "./assets/proof/theophilus-job-invitation.jpg",
+    category: "mentor",
+    badge: "CLIENT INVITE",
+    badgeType: "navy",
+    title: "Theophilus — Direct Invitation to Apply",
+    caption: "Upwork invitation alert: clients reaching out directly for Nonprofit Operations Virtual Assistant.",
+    position: "50% 50%"
+  },
+  {
+    id: "mentor-alerts",
+    src: "./assets/proof/theophilus-top-applicant-alerts.jpg",
+    category: "mentor",
+    badge: "TOP APPLICANT",
+    badgeType: "navy",
+    title: "Theophilus — Ranked Top Applicant Across Jobs",
+    caption: "Consistent Top Applicant flags and viewed proposals across operations, QA testing, and market access roles.",
+    position: "50% 28%"
+  },
+  {
+    id: "mentor-contract-nov",
+    src: "./assets/proof/theophilus-contract-nov.jpg",
+    category: "mentor",
+    badge: "MENTOR CONTRACT",
+    badgeType: "navy",
+    title: "Theophilus — New Contract Started (Nov 2026)",
+    caption: "Consistent monthly contract flow on Upwork — another active client contract started Nov 12, 2026.",
+    position: "50% 48%"
+  },
+  {
+    id: "student-keziah-followup",
+    src: "./assets/proof/student-keziah-followup.jpg",
+    category: "traction",
+    badge: "INTERVIEW FOLLOW-UP",
+    badgeType: "gold",
+    title: "Keziah Wanjiku — Professional Client Follow-Up",
+    caption: "Confident, structured client communication inside Upwork Messages to lock in discovery calls.",
+    position: "50% 42%"
+  },
+  {
+    id: "student-eunice-viewed",
+    src: "./assets/proof/student-eunice-viewed.jpg",
+    category: "traction",
+    badge: "PROPOSAL VIEWED",
+    badgeType: "gold",
+    title: "Eunice — Proposal Opened by Client",
+    caption: "\"Keep it up — you're almost there!\" Problem-first opening hook getting noticed by Upwork buyers.",
+    position: "50% 44%"
+  },
+  {
+    id: "student-ebube-viewed",
+    src: "./assets/proof/student-ebube-viewed.jpg",
+    category: "traction",
+    badge: "PROPOSAL VIEWED",
+    badgeType: "gold",
+    title: "Ebube — Proposal Viewed Notification",
+    caption: "Breaking past zero-view silence with a focused, client-first proposal structure.",
+    position: "50% 46%"
+  },
+  {
+    id: "student-abigail-viewed",
+    src: "./assets/proof/student-abigail-viewed.jpg",
+    category: "traction",
+    badge: "PROPOSAL VIEWED",
+    badgeType: "gold",
+    title: "Abigail — Proposal Viewed → Contract Pipeline",
+    caption: "First step of Abigail's journey from proposal view to client chat to active contract.",
+    position: "50% 44%"
+  },
+  {
+    id: "student-iddrisu-viewed",
+    src: "./assets/proof/student-iddrisu-viewed.jpg",
+    category: "traction",
+    badge: "PROPOSAL VIEWED",
+    badgeType: "gold",
+    title: "Iddrisu — Proposal Viewed by Buyer",
+    caption: "Another Remote Circle student getting client eyes on proposals after applying the opening-hook method.",
+    position: "50% 44%"
+  }
 ];
 
 const STUDENT_WINS = [
@@ -182,6 +367,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderTicker();
   renderWins("all");
   initFilters();
+  initProofGallery();
   initHeaderEffects();
   initModals();
   initQuiz();
@@ -244,7 +430,7 @@ function renderWins(filter) {
 }
 
 function initFilters() {
-  const buttons = document.querySelectorAll(".filter-btn");
+  const buttons = document.querySelectorAll("#wins .filter-btn");
   buttons.forEach(btn => {
     btn.addEventListener("click", () => {
       buttons.forEach(b => {
@@ -256,6 +442,165 @@ function initFilters() {
       renderWins(btn.dataset.filter);
     });
   });
+}
+
+/* ---- Verified Upwork Proof Gallery & Lightbox ---- */
+function initProofGallery() {
+  const grid = document.getElementById("proof-grid");
+  const filterBtns = document.querySelectorAll(".proof-filter-btn");
+  const toggleBtn = document.getElementById("proof-toggle-btn");
+  const actionsBar = document.getElementById("proof-actions-bar");
+
+  const lightbox = document.getElementById("proof-lightbox");
+  const lbImg = document.getElementById("lightbox-img");
+  const lbBadge = document.getElementById("lightbox-badge");
+  const lbTitle = document.getElementById("lightbox-title");
+  const lbDesc = document.getElementById("lightbox-desc");
+  const lbCounter = document.getElementById("lightbox-counter");
+  const lbClose = document.getElementById("lightbox-close");
+  const lbPrev = document.getElementById("lightbox-prev");
+  const lbNext = document.getElementById("lightbox-next");
+
+  if (!grid || !lightbox) return;
+
+  const INITIAL_VISIBLE = 9;
+  let currentFilter = "all";
+  let showAll = false;
+  let activeLightboxList = PROOF_RECEIPTS;
+  let activeLightboxIndex = 0;
+
+  function getFilteredReceipts() {
+    if (currentFilter === "all") return PROOF_RECEIPTS;
+    return PROOF_RECEIPTS.filter(item => item.category === currentFilter);
+  }
+
+  function renderProofGrid() {
+    const allFiltered = getFilteredReceipts();
+    const shouldTruncate = currentFilter === "all" && !showAll && allFiltered.length > INITIAL_VISIBLE;
+    const visible = shouldTruncate ? allFiltered.slice(0, INITIAL_VISIBLE) : allFiltered;
+
+    grid.innerHTML = visible.map(item => `
+      <article class="proof-card" tabindex="0" role="button" data-proof-id="${item.id}" aria-label="Inspect full screenshot: ${escapeHtml(item.title)}">
+        <div class="proof-thumb-wrap">
+          <img
+            src="${item.src}"
+            alt="${escapeHtml(item.title)}"
+            class="proof-thumb"
+            style="object-position: ${item.position || '50% 40%'};"
+            loading="lazy"
+          />
+          <span class="proof-zoom-chip">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M9 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm4.5-1.5L17 17M9 6.5v5M6.5 9h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Inspect Full
+          </span>
+        </div>
+        <div class="proof-card-body">
+          <span class="proof-badge proof-badge-${item.badgeType}">${item.badge}</span>
+          <h3 class="proof-card-title">${escapeHtml(item.title)}</h3>
+          <p class="proof-card-caption">${escapeHtml(item.caption)}</p>
+        </div>
+      </article>
+    `).join("");
+
+    if (actionsBar && toggleBtn) {
+      if (currentFilter === "all" && allFiltered.length > INITIAL_VISIBLE) {
+        actionsBar.hidden = false;
+        toggleBtn.innerHTML = showAll
+          ? "Show Fewer Screenshots &uarr;"
+          : `Show All ${allFiltered.length} Verified Screenshots &darr;`;
+      } else {
+        actionsBar.hidden = true;
+      }
+    }
+
+    grid.querySelectorAll(".proof-card").forEach(card => {
+      const open = () => openLightboxById(card.dataset.proofId, getFilteredReceipts());
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
+      });
+    });
+  }
+
+  function renderLightboxSlide() {
+    const item = activeLightboxList[activeLightboxIndex];
+    if (!item) return;
+    lbImg.src = item.src;
+    lbImg.alt = item.title;
+    lbBadge.textContent = item.badge;
+    lbBadge.className = `proof-badge proof-badge-${item.badgeType}`;
+    lbTitle.textContent = item.title;
+    lbDesc.textContent = item.caption;
+    lbCounter.textContent = `${activeLightboxIndex + 1} / ${activeLightboxList.length}`;
+  }
+
+  function openLightboxById(id, list = PROOF_RECEIPTS) {
+    const idx = list.findIndex(item => item.id === id);
+    activeLightboxList = idx >= 0 ? list : PROOF_RECEIPTS;
+    activeLightboxIndex = idx >= 0 ? idx : Math.max(0, PROOF_RECEIPTS.findIndex(item => item.id === id));
+    renderLightboxSlide();
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function stepLightbox(delta) {
+    if (!activeLightboxList.length) return;
+    activeLightboxIndex = (activeLightboxIndex + delta + activeLightboxList.length) % activeLightboxList.length;
+    renderLightboxSlide();
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach(b => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      currentFilter = btn.dataset.proofFilter;
+      showAll = currentFilter !== "all";
+      renderProofGrid();
+    });
+  });
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      showAll = !showAll;
+      renderProofGrid();
+    });
+  }
+
+  document.addEventListener("click", e => {
+    const trigger = e.target.closest("[data-open-proof]");
+    if (trigger) {
+      e.preventDefault();
+      openLightboxById(trigger.dataset.openProof, PROOF_RECEIPTS);
+    }
+  });
+
+  lbClose.addEventListener("click", closeLightbox);
+  lbPrev.addEventListener("click", () => stepLightbox(-1));
+  lbNext.addEventListener("click", () => stepLightbox(1));
+  lightbox.addEventListener("click", e => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener("keydown", e => {
+    if (lightbox.hidden) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") stepLightbox(-1);
+    if (e.key === "ArrowRight") stepLightbox(1);
+  });
+
+  renderProofGrid();
 }
 
 /* ---- Sticky Header & Mobile Drawer ---- */
@@ -481,8 +826,9 @@ function initQuiz() {
         </div>
 
         <div class="quiz-result-actions">
-          <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="quiz-whatsapp-cta">
-            Inquire on WhatsApp (${WHATSAPP_DISPLAY}) &rarr;
+          <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-whatsapp" id="quiz-whatsapp-cta">
+            ${WHATSAPP_ICON_SVG}
+            <span>Inquire on WhatsApp (${WHATSAPP_DISPLAY}) &rarr;</span>
           </a>
           <button type="button" class="btn btn-secondary" id="quiz-restart-btn">
             Retake Quiz
