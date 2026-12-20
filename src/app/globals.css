@@ -41,9 +41,9 @@
   --radius-md: 14px;
   --radius-lg: 20px;
 
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-jakarta), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
 *, *::before, *::after {
@@ -2476,3 +2476,110 @@ p {
     display: none;
   }
 }
+
+/* =========================================================
+   Next.js Image Containers & Performance Helpers
+   ========================================================= */
+.mentor-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.mentor-image-next {
+  object-fit: cover;
+}
+
+.mentor-proof-img-box {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.footer-modal-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.16s ease;
+}
+
+.footer-modal-link:hover {
+  color: var(--gold-500);
+}
+
+.quiz-kicker-gold {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--gold-500);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.quiz-diagnosis-text {
+  font-size: 1rem;
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.quiz-kicker-green {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--green-600);
+  margin-bottom: 4px;
+}
+
+.quiz-rec-detail {
+  font-size: 0.94rem;
+  color: var(--ink-body);
+}
+
+.quiz-result-note {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.modal-success-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.story-modal-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.story-modal-heading {
+  font-size: 1.35rem;
+  margin-bottom: 14px;
+}
+
+.story-modal-ba {
+  margin-bottom: 16px;
+}
+
+.story-modal-body {
+  font-size: 0.96rem;
+  color: var(--ink-body);
+  margin-bottom: 22px;
+  line-height: 1.7;
+}
+
+.wins-section,
+.proof-section,
+.mentor-section,
+.quiz-section,
+.faq-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
