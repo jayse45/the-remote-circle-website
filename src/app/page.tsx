@@ -250,11 +250,15 @@ export default function HomePage() {
                 Read the 11-Step Starter Guide &rarr;
               </Link>
               <a
-                href="/guides/The_Remote_Circle_Upwork_Starter_Guide.pptx"
-                download
-                className="btn btn-outline-light"
+                href={buildWhatsAppUrl(
+                  "Hi Theophilus! I'd like to request a copy of The Remote Circle Upwork Starter Guide."
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline-light btn-whatsapp-light"
               >
-                Download Starter Deck (.pptx)
+                <WhatsAppIcon className="wa-icon wa-icon-brand" />
+                <span>Request Guide Deck from Theo</span>
               </a>
             </div>
           </div>

@@ -36,25 +36,20 @@ export default function UpworkGuidePage() {
           </p>
           <div className="page-hero-actions">
             <a
-              href="/guides/The_Remote_Circle_Upwork_Starter_Guide.pptx"
-              download
-              className="btn btn-gold btn-lg"
-              id="guide-download-pptx"
-            >
-              Download Starter Guide (.pptx) &darr;
-            </a>
-            <a
               href={buildWhatsAppUrl(
-                "Hi Theophilus! I'm reading The Remote Circle Upwork Starter Guide and I'd love guidance on getting my first client."
+                "Hi Theophilus! I'm reading The Remote Circle Upwork Starter Guide on the website and I'd love to request the full starter guide deck."
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-outline-light btn-lg btn-whatsapp-light"
-              id="guide-hero-whatsapp"
+              className="btn btn-gold btn-lg"
+              id="guide-request-deck-wa"
             >
-              <WhatsAppIcon className="wa-icon wa-icon-brand" />
-              <span>Ask a Question on WhatsApp</span>
+              <WhatsAppIcon />
+              <span>Request Guide Deck from Theo</span>
             </a>
+            <Link href="/programs" className="btn btn-outline-light btn-lg">
+              Explore Coaching Programs &rarr;
+            </Link>
           </div>
           <div className="guide-jump-pills" aria-label="Jump to section">
             <a href="#what-is-upwork">What Is Upwork?</a>
