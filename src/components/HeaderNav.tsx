@@ -1,9 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
+
+const NAV_ITEMS = [
+  { href: "/", label: "Home" },
+  { href: "/upwork-guide", label: "Upwork Guide" },
+  { href: "/programs", label: "Programs" },
+  { href: "/results", label: "Results & Proof" },
+  { href: "/about", label: "About" },
+];
 
 export function HeaderNav() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -22,7 +33,13 @@ export function HeaderNav() {
   return (
     <header className={`site-header${scrolled ? " scrolled" : ""}`} id="site-header">
       <div className="container header-inner">
-        <a href="#top" className="brand-link" id="brand-logo-link" aria-label="The Remote Circle Home">
+        <Link
+          href="/"
+          className="brand-link"
+          id="brand-logo-link"
+          aria-label="The Remote Circle Home"
+          onClick={() => setDrawerOpen(false)}
+        >
           <Image
             src="/assets/logo.jpg"
             alt="The Remote Circle Logo"
@@ -37,33 +54,29 @@ export function HeaderNav() {
             </span>
             <span className="brand-sub">by Theophilus Akuaku</span>
           </div>
-        </a>
+        </Link>
 
         <nav className="desktop-nav" aria-label="Main navigation">
-          <a href="#programs" className="nav-link">
-            Programs
-          </a>
-          <a href="#method" className="nav-link">
-            The Method
-          </a>
-          <a href="#wins" className="nav-link">
-            Student Wins
-          </a>
-          <a href="#proof" className="nav-link">
-            Proof Gallery
-          </a>
-          <a href="#mentor" className="nav-link">
-            About Theophilus
-          </a>
-          <a href="#quiz" className="nav-link">
-            Readiness Quiz
-          </a>
+          {NAV_ITEMS.map((item) => {
+            const isActive =
+              item.href === "/" ? pathname === "/" : pathname?.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`nav-link${isActive ? " nav-link-active" : ""}`}
+                aria-current={isActive ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="header-actions">
-          <a href="#quiz" className="btn btn-ghost btn-sm" id="nav-quiz-btn">
+          <Link href="/programs#quiz" className="btn btn-ghost btn-sm" id="nav-quiz-btn">
             Free Quiz
-          </a>
+          </Link>
           <button
             type="button"
             className="btn btn-primary btn-sm"
@@ -90,27 +103,23 @@ export function HeaderNav() {
       {drawerOpen ? (
         <div className="mobile-nav" id="mobile-nav">
           <div className="container mobile-nav-inner">
-            <a href="#programs" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
-              Programs &amp; Coaching
-            </a>
-            <a href="#method" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
-              The Method
-            </a>
-            <a href="#wins" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
-              Student Wins
-            </a>
-            <a href="#proof" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
-              Verified Proof Gallery
-            </a>
-            <a href="#mentor" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
-              About Theophilus
-            </a>
-            <a href="#quiz" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="mobile-nav-link"
+                onClick={() => setDrawerOpen(false)}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link
+              href="/programs#quiz"
+              className="mobile-nav-link"
+              onClick={() => setDrawerOpen(false)}
+            >
               2-Min Readiness Quiz
-            </a>
-            <a href="#faq" className="mobile-nav-link" onClick={() => setDrawerOpen(false)}>
-              FAQ
-            </a>
+            </Link>
             <button
               type="button"
               className="btn btn-primary btn-block"
